@@ -33,7 +33,7 @@ from audit import list_events, log_event
 class SecurityControlsTests(unittest.TestCase):
     import os
 
-    password = os.environ["TEST_PASSWORD"]
+    password = f"Test-{secrets.token_urlsafe(16)}9!"
 
     def setUp(self):
         self.temporary_directory = tempfile.TemporaryDirectory()
