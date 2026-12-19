@@ -2,6 +2,7 @@ r"""Focused security regression tests using an isolated synthetic SQLite databas
 
 Run with: .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 """
+import secrets
 import base64
 import os
 import tempfile
@@ -33,7 +34,7 @@ from audit import list_events, log_event
 class SecurityControlsTests(unittest.TestCase):
     import os
 
-    password = os.environ["TEST_PASSWORD"]
+    password = f"Test-{secrets.token_urlsafe(16)}9!"
 
     def setUp(self):
         self.temporary_directory = tempfile.TemporaryDirectory()
