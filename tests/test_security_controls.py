@@ -2,6 +2,7 @@ r"""Focused security regression tests using an isolated synthetic SQLite databas
 
 Run with: .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 """
+import secrets
 import base64
 import os
 import tempfile
